@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You | Miles Apart, Heart Together</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap" rel="stylesheet">
+    <style>
+        /* --- RESET & BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- BACKGROUND EFFECTS --- */
+        .stars {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: -1;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: twinkle var(--duration) ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* --- LAYOUT --- */
+        section {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1.5s ease-out;
+        }
+
+        section.visible { opacity: 1; transform: translateY(0); }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: lighter;
+            letter-spacing: 5px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            max-width: 600px;
+            color: #ccc;
+            margin-bottom: 2rem;
+        }
+
+        .highlight { color: #ff4d4d; font-weight: bold; text-shadow: 0 0 10px #ff4d4d; }
+
+        /* --- HEART ANIMATION --- */
+        .heart-container { font-size: 4rem; margin: 2rem 0; animation: beat 1.2s infinite; }
+        @keyframes beat {
+            0%, 30%, 60% { transform: scale(1); }
+            15%, 45% { transform: scale(1.15); }
+        }
+
+        /* --- TIMER --- */
+        .timer-box {
+            display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center;
+            margin-top: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        .time-unit { display: flex; flex-direction: column; align-items: center; }
+        .time-val { font-size: 2rem; font-weight: bold; }
+        .time-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: #888; }
+
+        /* --- SPOTIFY --- */
+        .music-wrapper {
+            width: 100%; max-width: 500px; border-radius: 12px; overflow: hidden;
+            box-shadow: 0 0 30px rgba(29, 185, 84, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s;
+        }
+        .music-wrapper:hover { transform: scale(1.02); box-shadow: 0 0 50px rgba(29, 185, 84, 0.5); }
+
+        /* --- LETTER SECTION (NEW) --- */
+        .letter-paper {
+            background: rgba(255, 255, 255, 0.9);
+            color: #222;
+            padding: 3rem;
+            max-width: 600px;
+            border-radius: 5px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            position: relative;
+            transform: rotate(-1deg);
+        }
+        
+        .letter-content {
+            font-family: 'Sacramento', cursive; /* Handwritten font */
+            font-size: 1.8rem;
+            line-height: 1.6;
+            text-align: left;
+            min-height: 200px;
+        }
+
+        /* Blinking cursor for typewriter effect */
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.5rem;
+            background-color: #222;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        /* --- SCROLL ARROW --- */
+        .scroll-down { position: absolute; bottom: 30px; animation: bounce 2s infinite; opacity: 0.7; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-10px);} 60% {transform: translateY(-5px);} }
+
+    </style>
+</head>
+<body>
+
+    <div class="stars" id="starContainer"></div>
+
+    <section class="visible">
+        <div class="heart-container">❤️</div>
+        <h1>Hey Love</h1>
+        <p>I know distance is hard, but looking at the same sky makes me feel a little closer to you.</p>
+        <div class="scroll-down">↓</div>
+    </section>
+
+    <section>
+        <h1>Since you flew away</h1>
+        <div class="timer-box" id="timer"></div>
+        <p style="margin-top: 2rem;">
+            Counting every moment until you're back in my arms.
+        </p>
+    </section>
+
+    <section>
+        <h1>Our Soundtrack</h1>
+        <p>I made this for you. Press play and think of me.</p>
+        <div class="music-wrapper">
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/46lBsnixQUk7SNXsEKeMBc?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <section id="letterSection">
+        <h1 style="margin-bottom: 1rem;">A Note For You</h1>
+        <div class="letter-paper">
+            <div class="letter-content" id="typewriterText"></div>
+        </div>
+    </section>
+
+    <section>
+        <h1>Happy Valentine's Day</h1>
+        <p>No matter the distance.<br>You are my person. <span class="highlight">Always.</span></p>
+        <p style="font-size: 0.8rem; margin-top: 50px; opacity: 0.5;">Made with by Strawberry</p>
+    </section>
+
+    <script>
+        // --- 1. STARS ---
+        const starContainer = document.getElementById('starContainer');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 100}%`;
+            const size = Math.random() * 2 + 1;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+            starContainer.appendChild(star);
+        }
+
+        // --- 2. TIMER (UPDATED to OCT 2024) ---
+        // Note: Months are 0-indexed. 9 = October.
+        // Change the '14' to the specific day he left if you know it!
+        const startDate = new Date(2024, 9, 14); 
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+            document.getElementById('timer').innerHTML = `
+                <div class="time-unit"><span class="time-val">${days}</span><span class="time-label">Days</span></div>
+                <div class="time-unit"><span class="time-val">${hours}</span><span class="time-label">Hours</span></div>
+                <div class="time-unit"><span class="time-val">${minutes}</span><span class="time-label">Mins</span></div>
+                <div class="time-unit"><span class="time-val">${seconds}</span><span class="time-label">Secs</span></div>
+            `;
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // --- 3. TYPEWRITER EFFECT FOR LETTER ---
+        // EDIT YOUR LETTER HERE:
+        const letterContent = "My Love, <br><br>Looking back at the time that has passed, I am in awe of how far we have come. <br><br>There isn't a single day where I don't wish I was in your arms—just resting on your chest, listening to the steady rhythm of your heartbeat. It's my favorite sound in the world.<br><br>I don't know exactly when we will finally close this distance, but I know we will make it through. <br><br>Thank you for your endless patience with me, baby. You love me even at my most difficult, and that means everything. I am so incredibly proud of the man you are. <br><br>Till we see each other again.<br><br>Yours always,<br>Strawberry";
+        
+        const letterContainer = document.getElementById('typewriterText');
+        let i = 0;
+        let isTyping = false;
+
+        function typeWriter() {
+            if (i < letterContent.length) {
+                // Handle HTML tags (like <br>) instantly so they don't type out char by char
+                if (letterContent.substring(i, i + 4) === "<br>") {
+                    letterContainer.innerHTML += "<br>";
+                    i += 4;
+                } else {
+                    letterContainer.innerHTML += letterContent.charAt(i);
+                    i++;
+                }
+                setTimeout(typeWriter, 50); // Speed of typing
+            } else {
+                // Remove cursor at end (optional)
+                // letterContainer.innerHTML = letterContainer.innerHTML.replace('<span class="cursor"></span>', '');
+            }
+        }
+
+        // --- 4. SCROLL ANIMATION TRIGGER ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Trigger typewriter ONLY when letter section is visible AND hasn't started yet
+                    if (entry.target.id === 'letterSection' && !isTyping) {
+                        isTyping = true;
+                        // Add cursor
+                        letterContainer.innerHTML = '<span class="cursor"></span>'; 
+                        setTimeout(() => {
+                            // Remove cursor placeholder and start typing keeping the cursor at the end
+                            letterContainer.innerHTML = ''; 
+                            typeWriter();
+                        }, 500);
+                    }
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+    </script>
+</body>
+</html>
